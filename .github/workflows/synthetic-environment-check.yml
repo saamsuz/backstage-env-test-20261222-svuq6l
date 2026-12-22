@@ -1,0 +1,21 @@
+name: Synthetic environment check
+run-name: Synthetic check / ${{ inputs.environment }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment for this synthetic check
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+    steps:
+      - name: Record completion
+        run: echo 'Synthetic job completed'
